@@ -22,7 +22,14 @@ public class conectaDAO {
         
         try {
         
-            conn = DriverManager.getConnection("jdbc:mysql://localhost/uc11?user=root&password=");
+           String senha = System.getenv("MYSQL_PASSWORD");
+
+           conn = DriverManager.getConnection(
+           "jdbc:mysql://127.0.0.1:3306/uc11",
+            "root",
+            senha
+);
+
             
         } catch (SQLException erro){
             JOptionPane.showMessageDialog(null, "Erro ConectaDAO" + erro.getMessage());
