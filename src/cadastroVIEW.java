@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-
+import javax.swing.JOptionPane;
 /**
  *
  * @author Adm
@@ -140,17 +140,60 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_cadastroNomeActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        ProdutosDTO produto = new ProdutosDTO();
-        String nome = cadastroNome.getText();
-        String valor = cadastroValor.getText();
-        String status = "A Venda";
-        produto.setNome(nome);
-        produto.setValor(Integer.parseInt(valor));
-        produto.setStatus(status);
-        
-        ProdutosDAO produtodao = new ProdutosDAO();
-        produtodao.cadastrarProduto(produto);
-        
+
+
+    String nome = cadastroNome.getText().trim();
+    String valorTexto = cadastroValor.getText().trim();
+
+    // Validar nome
+    if (nome.isEmpty()) {
+        JOptionPane.showMessageDialog(this,
+                "Informe o nome do produto!");
+        cadastroNome.requestFocus();
+        return;
+    }
+
+    // Validar campo valor vazio
+    if (valorTexto.isEmpty()) {
+        JOptionPane.showMessageDialog(this,
+                "Informe o valor do produto!");
+        cadastroValor.requestFocus();
+        return;
+    }
+
+    int valor;
+
+    // Validar se o valor contém apenas números inteiros
+    try {
+        valor = Integer.parseInt(valorTexto);
+    } catch (NumberFormatException erro) {
+        JOptionPane.showMessageDialog(this,
+                "O campo Valor deve conter apenas números!");
+        cadastroValor.requestFocus();
+        cadastroValor.selectAll();
+        return;
+    }
+
+    // Validar se o valor é positivo
+    if (valor <= 0) {
+        JOptionPane.showMessageDialog(this,
+                "O valor deve ser maior que zero!");
+        cadastroValor.requestFocus();
+        cadastroValor.selectAll();
+        return;
+    }
+
+    ProdutosDTO produto = new ProdutosDTO();
+
+    produto.setNome(nome);
+    produto.setValor(valor);
+    produto.setStatus("A Venda");
+
+    ProdutosDAO produtodao = new ProdutosDAO();
+
+    produtodao.cadastrarProduto(produto);
+
+    
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void btnProdutosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProdutosActionPerformed
