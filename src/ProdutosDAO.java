@@ -80,9 +80,36 @@ public class ProdutosDAO {
 
     return listagem;
 }
-    
-    
+    public void venderProduto(Integer id) {
+
+    try {
+        conn = new conectaDAO().connectDB();
+
+        String sql = "UPDATE produtos SET status = ? WHERE id = ?";
+
+        prep = conn.prepareStatement(sql);
+
+        prep.setString(1, "Vendido");
+        prep.setInt(2, id);
+
+        int resultado = prep.executeUpdate();
+
+        if (resultado > 0) {
+            JOptionPane.showMessageDialog(null,
+                    "Produto vendido com sucesso!");
+        } else {
+            JOptionPane.showMessageDialog(null,
+                    "Produto não encontrado!");
+        }
+
+        conn.close();
+
+    } catch (Exception erro) {
+        JOptionPane.showMessageDialog(null,
+                "Erro ao vender produto: " + erro.getMessage());
+    }
+}
+      }
+
     
         
-}
-
